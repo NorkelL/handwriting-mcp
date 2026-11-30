@@ -18,23 +18,6 @@ The README explains everything for humans; this file adds what *you* need to kno
 - Report honestly: if training or a test fails, show the relevant output.
 - Talk to the user in their language; everything in the repo stays English.
 
-## Network access
-
-Setup and hosting download things from the internet. If your sandbox, firewall or permission settings restrict
-network access (e.g. Claude Code's sandbox / network allowlist), the user must allow these domains first,
-otherwise `setup.sh` fails with connection or permission errors. Tell the user which ones and why:
-
-| domain | needed for |
-|---|---|
-| `raw.githubusercontent.com`, `github.com` | base model + base styles (`scripts/download_base_model.py`), uv's Python builds, `git clone` |
-| `download.pytorch.org` | PyTorch (CUDA / ROCm / CPU builds) |
-| `pypi.org`, `files.pythonhosted.org` | Python dependencies |
-| `astral.sh` | only to install uv itself |
-| `registry-1.docker.io`, `auth.docker.io`, `production.cloudflare.docker.com` | only for Docker builds (python base image, cloudflared) |
-| `*.cloudflare.com`, `*.argotunnel.com` | only for the Cloudflare Tunnel |
-
-If a download fails, check this first before debugging anything else. Training and serving need no internet.
-
 ### Network access when *using* the tools (HTTP mode)
 
 Tool calls go through MCP, but the generated files do not: in HTTP mode the tools return download links

@@ -33,6 +33,10 @@ scripts/setup.sh            # detects CUDA / ROCm / CPU; or: scripts/setup.sh --
 .venv/bin/python scripts/smoke_test.py
 ```
 
+> **Restricted network?** If your agent runs in a sandbox or with a network allowlist (e.g. Claude Code's
+> sandbox), allow `github.com`, `raw.githubusercontent.com`, `download.pytorch.org`, `pypi.org` and
+> `files.pythonhosted.org` first (full list incl. Docker/Cloudflare in [AGENTS.md](AGENTS.md#network-access)).
+
 `setup.sh` creates `.venv`, installs the matching PyTorch build and downloads the pretrained base model from
 [sjvasquez/handwriting-synthesis](https://github.com/sjvasquez/handwriting-synthesis) (converted locally, no
 TensorFlow needed). The smoke test talks to the MCP server like a client would and writes previews to `out/smoke/`.

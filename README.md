@@ -129,6 +129,12 @@ claude.ai needs a public HTTPS URL: add `https://<your-domain>/mcp/<secret>` as 
 (Settings -> Connectors). The secret in the path is the only protection, so keep it long and private.
 Generated files are served at `/f/<random-name>` and deleted after `HANDWRITING_KEEP_DAYS`.
 
+**Allow your server's domain in the client.** Tool calls go through MCP, but the generated files come back as
+download links. When Claude fetches one of them (to save it, put it into a document or another connector), that
+is a normal web request from Claude's environment, so your domain must be allowed there: on claude.ai under
+Settings -> Capabilities (network access for code execution / allowed domains), in Claude Code via the web-fetch
+permission / sandbox network allowlist. Otherwise the tool works and shows a preview, but the file download fails.
+
 ### Goodnotes output
 
 `goodnotes_write` needs a paper template: in Goodnotes create a one-page notebook with the paper you want, scribble

@@ -35,6 +35,23 @@ otherwise `setup.sh` fails with connection or permission errors. Tell the user w
 
 If a download fails, check this first before debugging anything else. Training and serving need no internet.
 
+### Network access when *using* the tools (HTTP mode)
+
+Tool calls go through MCP, but the generated files do not: in HTTP mode the tools return download links
+(`<HANDWRITING_PUBLIC_URL>/f/<file>`, e.g. PNG/SVG/PDF/.goodnotes) and only a small preview image comes back
+inside the MCP response. Whenever the client's agent fetches such a file (to save it, embed it in a document,
+pass it to another connector, or upload it to Goodnotes), that is a normal web request from the agent's own
+environment, not an MCP request. So the user's server domain must be allowed there too:
+
+- **claude.ai / Claude apps:** Settings -> Capabilities -> code execution / file creation -> allow network egress
+  and add the server domain (e.g. `handwriting.example.com`) to the allowed domains.
+- **Claude Code:** allow web fetches to that domain (permission prompt or `WebFetch(domain:handwriting.example.com)`
+  in the allow list) and, if the sandbox is on, add the domain to its network allowlist.
+- **Other agents/clients:** whatever outbound-domain allowlist they use.
+
+Tell the user this when you set up HTTP hosting. Symptom when it's missing: the tool succeeds and shows a preview,
+but downloading the file fails (blocked / 403 from a proxy / "domain not allowed").
+
 ## Step 0: find out the situation (ask, briefly)
 
 1. GPU? (NVIDIA / AMD / none -> training needs a GPU; without one they can still use the base styles.)

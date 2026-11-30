@@ -1,0 +1,32 @@
+# Handwriting MCP server over HTTP (for claude.ai / remote clients).
+#
+#   cp .env.example .env      # then fill in HANDWRITING_MCP_SECRET (see AGENTS.md / README)
+#   docker compose up -d --build                       # server on http://<host>:8770/mcp/<secret>
+#   docker compose --profile tunnel up -d --build      # + Cloudflare Tunnel (needs TUNNEL_TOKEN in .env)
+#
+# Train on a machine with a GPU first (README), then copy models/ and data/styles/ here if it's another machine.
+services:
+  handwriting:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    image: handwriting-mcp:latest
+    user: "${UID:-1000}:${GID:-1000}"
+    env_file: .env
+    environment:
+      HANDWRITING_THREADS: "${HANDWRITING_THREADS:-4}"
+    volumes:
+      - .:/app
+    ports:
+      - "${HANDWRITING_PORT:-8770}:8770"
+    restart: unless-stopped
+
+  cloudflared:
+    profiles: ["tunnel"]
+    image: cloudflare/cloudflared:latest
+    command: ["tunnel", "--no-autoupdate", "run"]
+    environment:
+      TUNNEL_TOKEN: "${TUNNEL_TOKEN:-}"
+    depends_on:
+      - handwriting
+    restart: unless-stopped

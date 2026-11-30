@@ -1,0 +1,5 @@
+#!/bin/sh
+# Starts the handwriting MCP server (stdio by default). Arguments are passed through (e.g. --http --port 8770).
+DIR="$(cd "$(dirname "$0")/.." && pwd)"
+export PYTHONPATH="$DIR/src"
+exec "$DIR/.venv/bin/python" -m handwriting.server "$@"

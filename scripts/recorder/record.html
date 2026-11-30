@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Handwriting recorder</title>
+<style>
+  :root { --bg:#f6f4ef; --paper:#fffdf8; --ink:#1b1b2f; --muted:#8a8578; --line:#e3ddcf; --accent:#2f5d8a; --ok:#3d7a4f; --warn:#b5651d; }
+  * { box-sizing:border-box; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
+  html,body { margin:0; height:100%; background:var(--bg); color:var(--ink); font:16px/1.35 -apple-system, system-ui, sans-serif; overscroll-behavior:none; }
+  body { display:flex; flex-direction:column; padding:max(12px, env(safe-area-inset-top)) 16px 12px; gap:10px; }
+  header { display:flex; align-items:center; gap:12px; }
+  header .prog { color:var(--muted); font-variant-numeric:tabular-nums; }
+  header .bar { flex:1; height:6px; background:var(--line); border-radius:3px; overflow:hidden; }
+  header .bar i { display:block; height:100%; background:var(--ok); width:0; transition:width .3s; }
+  .prompt { font-size:30px; line-height:1.25; padding:6px 2px; min-height:44px; letter-spacing:.01em; }
+  .prompt small { display:block; font-size:13px; color:var(--muted); letter-spacing:0; margin-top:2px; }
+  #edit { display:none; width:100%; font-size:22px; padding:8px 10px; border:1px solid var(--line); border-radius:8px; -webkit-user-select:text; user-select:text; }
+  .wrap { position:relative; flex:1; min-height:200px; max-height:46vh; }
+  canvas { position:absolute; inset:0; width:100%; height:100%; background:var(--paper); border-radius:12px; box-shadow:0 1px 0 var(--line), 0 0 0 1px var(--line) inset; touch-action:none; }
+  .hint { position:absolute; left:16px; bottom:10px; color:var(--muted); font-size:13px; pointer-events:none; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; }
+  button { font:inherit; font-size:17px; padding:12px 18px; border-radius:10px; border:1px solid var(--line); background:#fff; color:var(--ink); min-width:44px; }
+  button:active { transform:translateY(1px); }
+  button.primary { background:var(--accent); color:#fff; border-color:var(--accent); flex:1; font-weight:600; }
+  button.ghost { background:transparent; }
+  .spacer { flex:1; }
+  .toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:var(--ink); color:#fff; padding:10px 16px; border-radius:10px; opacity:0; transition:opacity .2s; pointer-events:none; }
+  .toast.show { opacity:.92; }
+  .opts { color:var(--muted); font-size:14px; display:flex; gap:16px; align-items:center; }
+  .opts label { display:flex; gap:6px; align-items:center; }
+</style>
+</head>
+<body>
+<header>
+  <span class="prog" id="prog">–</span>
+  <span class="bar"><i id="barfill"></i></span>
+  <span class="opts">
+    <label><input type="checkbox" id="optLine" checked> Guide line</label>
+    <label><input type="checkbox" id="optFinger"> Allow finger</label>
+    <a href="/files" style="color:var(--accent)">Files</a>
+  </span>
+</header>
+
+<div class="prompt" id="prompt">Loading …<small id="pmeta"></small></div>
+<input id="edit" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+
+<div class="wrap">
+  <canvas id="c"></canvas>
+  <div class="hint" id="hint">Write the line the way you would write it in Goodnotes – on a single line.</div>
+</div>
+
+<div class="row">
+  <button id="undo">↶ Stroke</button>
+  <button id="clear">Clear</button>
+  <button id="split" class="ghost" title="Line doesn't fit: split it into two halves">Split</button>
+  <button id="fix" class="ghost" title="Wrote something different from the prompt? Correct the text">Edit text</button>
+  <button id="back" class="ghost">‹ Back</button>
+  <button id="skip" class="ghost">Skip</button>
+  <span class="spacer"></span>
+  <button id="save" class="primary">Save &amp; next →</button>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const cv = $('c'), ctx = cv.getContext('2d');
+  let prompts = [], queue = [], qi = 0, strokes = [], cur = null, dpr = 1;
+  let total = 0, doneCount = 0;
+
+  // ---------- Drawing canvas
+  function resize() {
+    dpr = window.devicePixelRatio || 1;
+    const r = cv.getBoundingClientRect();
+    cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
+    redraw();
+  }
+  function redraw() {
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    const w = cv.width/dpr, h = cv.height/dpr;
+    ctx.clearRect(0,0,w,h);
+    if ($('optLine').checked) {
+      ctx.strokeStyle = '#e8e1d2'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(16, h*0.62); ctx.lineTo(w-16, h*0.62); ctx.stroke();
+    }
+    for (const s of strokes) drawStroke(s);
+    if (cur) drawStroke(cur);
+  }
+  function drawStroke(s) {
+    ctx.strokeStyle = '#1b1b2f'; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    for (let i = 1; i < s.length; i++) {
+      const a = s[i-1], b = s[i];
+      ctx.lineWidth = 1.2 + 2.2 * (b.p || 0.5);
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+    }
+    if (s.length === 1) { ctx.fillStyle = '#1b1b2f'; ctx.beginPath(); ctx.arc(s[0].x, s[0].y, 1.6, 0, 7); ctx.fill(); }
+  }
+  const allowed = e => e.pointerType === 'pen' || e.pointerType === 'mouse' || $('optFinger').checked;
+  function pt(e) {
+    const r = cv.getBoundingClientRect();
+    return { x: +(e.clientX - r.left).toFixed(2), y: +(e.clientY - r.top).toFixed(2), t: +e.timeStamp.toFixed(1),
+             p: +(e.pressure ?? 0.5).toFixed(3),
+             alt: e.altitudeAngle != null ? +e.altitudeAngle.toFixed(3) : null,
+             azi: e.azimuthAngle != null ? +e.azimuthAngle.toFixed(3) : null };
+  }
+  let activeId = null, lastType = null;
+  cv.addEventListener('pointerdown', e => {
+    if (!allowed(e) || activeId !== null) return;
+    e.preventDefault(); activeId = e.pointerId; cv.setPointerCapture(e.pointerId); lastType = e.pointerType;
+    cur = [pt(e)]; redraw(); $('hint').style.display = 'none';
+  });
+  cv.addEventListener('pointermove', e => {
+    if (e.pointerId !== activeId || !cur) return;
+    e.preventDefault();
+    const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
+    for (const ev of (evs.length ? evs : [e])) {
+      const p = pt(ev), last = cur[cur.length-1];
+      if (p.t === last.t && p.x === last.x && p.y === last.y) continue;
+      cur.push(p);
+    }
+    redraw();
+  });
+  const end = e => {
+    if (e.pointerId !== activeId) return;
+    activeId = null;
+    if (cur && cur.length) strokes.push(cur);
+    cur = null; redraw();
+  };
+  cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+  // iPad: no gestures/magnifier on the canvas
+  for (const ev of ['touchstart','touchmove','gesturestart']) cv.addEventListener(ev, e => e.preventDefault(), {passive:false});
+
+  // ---------- Prompts
+  function toast(msg, ms=1400) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), ms); }
+  function current() { return queue[qi]; }
+  function show() {
+    const p = current();
+    strokes = []; cur = null; $('edit').style.display = 'none';
+    if (!p) { $('prompt').innerHTML = 'All lines done – thank you! 🎉<small id="pmeta"></small>'; redraw(); return; }
+    $('prompt').firstChild.textContent = p.text;
+    $('pmeta').textContent = `${p.id}${p.done ? ' · already recorded ' + p.done + '×' : ''}${p.custom ? ' · edited' : ''}`;
+    $('hint').style.display = '';
+    $('prog').textContent = `${doneCount} / ${total}`;
+    $('barfill').style.width = (100 * doneCount / Math.max(1,total)) + '%';
+    redraw();
+  }
+  async function load() {
+    prompts = await (await fetch('/api/prompts')).json();
+    total = prompts.length; doneCount = prompts.filter(p => p.done).length;
+    queue = prompts.filter(p => !p.done).map(p => ({...p}));
+    qi = 0; show(); flushPending();
+  }
+
+  // ---------- Saving (with offline buffer)
+  const PKEY = 'hs_pending';
+  const pending = () => { try { return JSON.parse(localStorage.getItem(PKEY) || '[]'); } catch { return []; } };
+  const setPending = a => { try { localStorage.setItem(PKEY, JSON.stringify(a)); } catch {} };
+  async function post(item) {
+    const r = await fetch('/api/save', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(item)});
+    if (!r.ok) throw new Error((await r.json()).error || r.status);
+  }
+  async function flushPending() {
+    const a = pending(); if (!a.length) return;
+    const rest = [];
+    for (const it of a) { try { await post(it); } catch { rest.push(it); } }
+    setPending(rest);
+    if (a.length !== rest.length) toast(`${a.length - rest.length} buffered line(s) sent`);
+  }
+  $('save').onclick = async () => {
+    const p = current(); if (!p) return;
+    if (!strokes.length) { toast('Nothing written yet'); return; }
+    const r = cv.getBoundingClientRect();
+    const item = { prompt_id: p.id, text: p.text, original_text: p.original || p.text, strokes,
+      canvas: { w: r.width, h: r.height, dpr }, pointer_type: lastType, ua: navigator.userAgent, client_time: new Date().toISOString() };
+    try { await post(item); toast('Saved ✓', 800); }
+    catch (err) { setPending([...pending(), item]); toast('Offline – buffered locally'); }
+    if (!p.counted) { doneCount++; p.counted = true; }
+    qi++; show();
+  };
+  $('undo').onclick = () => { strokes.pop(); redraw(); };
+  $('clear').onclick = () => { strokes = []; redraw(); };
+  $('skip').onclick = () => { if (current()) { queue.push(queue.splice(qi,1)[0]); show(); } };
+  $('back').onclick = () => { if (qi > 0) { qi--; show(); toast('Again: will be saved as an additional take'); } };
+  $('split').onclick = () => {
+    const p = current(); if (!p) return;
+    const w = p.text.split(' '); if (w.length < 2) return;
+    let best = 1, bd = 1e9;
+    for (let i = 1; i < w.length; i++) { const d = Math.abs(w.slice(0,i).join(' ').length - p.text.length/2); if (d < bd) { bd = d; best = i; } }
+    const a = {...p, id: p.id + 'a', text: w.slice(0,best).join(' '), original: p.text};
+    const b = {...p, id: p.id + 'b', text: w.slice(best).join(' '), original: p.text};
+    queue.splice(qi, 1, a, b); total++; show();
+  };
+  $('fix').onclick = () => {
+    const p = current(); if (!p) return;
+    const ed = $('edit'); ed.value = p.text; ed.style.display = 'block'; ed.focus();
+    ed.onchange = ed.onblur = () => { if (ed.value.trim() && ed.value !== p.text) { p.original = p.original || p.text; p.text = ed.value.trim(); p.custom = true; } ed.style.display = 'none'; show(); };
+  };
+  $('optLine').onchange = redraw;
+  window.addEventListener('resize', resize);
+  window.addEventListener('online', flushPending);
+  resize(); load().catch(e => { $('prompt').firstChild.textContent = 'Server unreachable: ' + e.message; });
+})();
+</script>
+</body>
+</html>

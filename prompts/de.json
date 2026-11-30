@@ -1,0 +1,470 @@
+[
+ {
+  "id": "de0000",
+  "text": "Zwölf Boxkämpfer jagen Viktor quer über den Deich."
+ },
+ {
+  "id": "de0001",
+  "text": "Franz jagt im komplett verwahrlosten Taxi quer durch Bayern."
+ },
+ {
+  "id": "de0002",
+  "text": "Falsches Üben von Xylophonmusik quält jeden Zwerg."
+ },
+ {
+  "id": "de0003",
+  "text": "Größe 42, Öl & Äpfel: über 3 € für Jörg und Ülla."
+ },
+ {
+  "id": "de0004",
+  "text": "Schön! Quentin zahlt 25 % mehr (ca. 340 €) im März."
+ },
+ {
+  "id": "de0005",
+  "text": "Ärger über Öko-Zölle: Ütze & Söhne GmbH, Straße 9."
+ },
+ {
+  "id": "de0006",
+  "text": "Mail an quiz@beispiel.de bis 9/10, danke!"
+ },
+ {
+  "id": "de0007",
+  "text": "§ 14 (2): Gebühren +5 % pro Jahr [ab 2027]."
+ },
+ {
+  "id": "de0008",
+  "text": "Regel #3: x + y = z; also gilt 2 * 4 = 8 (immer)."
+ },
+ {
+  "id": "de0009",
+  "text": "„Genau!\", sagte Zoe. „Quatsch\", rief Xaver."
+ },
+ {
+  "id": "de0010",
+  "text": "Ist es <wahr> oder <falsch>? Frag Quirin_Zöller."
+ },
+ {
+  "id": "de0011",
+  "text": "Übermäßig große Äxte stören Özgür beim Jäten."
+ },
+ {
+  "id": "de0012",
+  "text": "Zürich, Österreich, Übersee und Quedlinburg."
+ },
+ {
+  "id": "de0013",
+  "text": "Q1-Umsatz: 18.450 € vs. 21.370 € in Q2 (= +15,8 %)."
+ },
+ {
+  "id": "de0014",
+  "text": "Mische 3/4 Tasse Mehl mit 1/2 Tasse Zucker & Ei."
+ },
+ {
+  "id": "de0015",
+  "text": "Der QR-Code auf Seite 67 führt zu beispiel.org/x."
+ },
+ {
+  "id": "de0016",
+  "text": "Fix: ersetze a_b durch [a + b] * 2 in Zeile 109."
+ },
+ {
+  "id": "de0017",
+  "text": "Yvonne's Ordner: Anna, Otto, Yusuf; # 7 & § 2."
+ },
+ {
+  "id": "de0018",
+  "text": "Typische Fußgängerzone: Döner, Bäcker & Kiosk."
+ },
+ {
+  "id": "de0019",
+  "text": "Preis: 4 x 7,50 € = 30 € (inkl. 19 % MwSt.)."
+ },
+ {
+  "id": "de0020",
+  "text": "Bitte <Name>@<Domain> eingeben und Enter drücken."
+ },
+ {
+  "id": "de0021",
+  "text": "Tag 1/30: 8.500 Schritte gegangen & 25 Kniebeugen."
+ },
+ {
+  "id": "de0022",
+  "text": "Zoo-Tickets: Erwachsene 15 €, Kinder 8 €, unter 3 = gratis."
+ },
+ {
+  "id": "de0023",
+  "text": "Größere Bäume brauchen mehr Wasser als Sträucher."
+ },
+ {
+  "id": "de0024",
+  "text": "Die Fähre über den Fluss fährt nur im Sommer."
+ },
+ {
+  "id": "de0025",
+  "text": "Übung macht den Meister, sagt man."
+ },
+ {
+  "id": "de0026",
+  "text": "Äußerst müde Bären überqueren die Straße."
+ },
+ {
+  "id": "de0027",
+  "text": "Fünf Querköpfe zögern vor dem Xylophon."
+ },
+ {
+  "id": "de0028",
+  "text": "Grüße aus München, schön war's!"
+ },
+ {
+  "id": "de0029",
+  "text": "Ölwechsel, Reifendruck & Licht prüfen (Kfz)."
+ },
+ {
+  "id": "de0030",
+  "text": "Montag: Milch, Brot, Eier und Kaffee kaufen."
+ },
+ {
+  "id": "de0031",
+  "text": "Oma wegen Sonntagsessen zurückrufen."
+ },
+ {
+  "id": "de0032",
+  "text": "Am Donnerstag die Pflanzen gießen."
+ },
+ {
+  "id": "de0033",
+  "text": "Zahnarzttermin auf 10:30 nächste Woche verschoben."
+ },
+ {
+  "id": "de0034",
+  "text": "Bücher bis zum 21. in die Bibliothek bringen."
+ },
+ {
+  "id": "de0035",
+  "text": "Der Zug fährt um 6:15, also zwei Wecker stellen."
+ },
+ {
+  "id": "de0036",
+  "text": "Notizen aus dem Treffen mit dem Designteam:"
+ },
+ {
+  "id": "de0037",
+  "text": "Nächste Schritte: Entwurf, Prüfung, Versand bis Freitag."
+ },
+ {
+  "id": "de0038",
+  "text": "Ideen fürs Wochenende: Wandern, Kino, Brettspiele."
+ },
+ {
+  "id": "de0039",
+  "text": "Alles Gute zum Geburtstag! Ein tolles neues Jahr."
+ },
+ {
+  "id": "de0040",
+  "text": "Danke nochmal fürs Abendessen, es war lecker."
+ },
+ {
+  "id": "de0041",
+  "text": "Ich hole dich gegen acht ab, okay?"
+ },
+ {
+  "id": "de0042",
+  "text": "Vergiss den Schirm nicht, es könnte regnen."
+ },
+ {
+  "id": "de0043",
+  "text": "Einkaufsliste: Äpfel, Reis, Olivenöl, Tee."
+ },
+ {
+  "id": "de0044",
+  "text": "Kapitel 4 erklärt, warum der Fluss seinen Lauf änderte."
+ },
+ {
+  "id": "de0045",
+  "text": "Das Experiment klappte beim dritten Versuch."
+ },
+ {
+  "id": "de0046",
+  "text": "Wasser kocht auf Meereshöhe bei 100 Grad."
+ },
+ {
+  "id": "de0047",
+  "text": "Photosynthese wandelt Licht in chemische Energie um."
+ },
+ {
+  "id": "de0048",
+  "text": "Die Winkel im Dreieck ergeben zusammen 180 Grad."
+ },
+ {
+  "id": "de0049",
+  "text": "Zweites Newtonsches Gesetz: Kraft = Masse * Beschleunigung."
+ },
+ {
+  "id": "de0050",
+  "text": "Fasse jeden Absatz kurz zusammen."
+ },
+ {
+  "id": "de0051",
+  "text": "Vergleiche beide Theorien und nenne ein Beispiel."
+ },
+ {
+  "id": "de0052",
+  "text": "Der Autor nutzt Ironie, um die Gesellschaft zu kritisieren."
+ },
+ {
+  "id": "de0053",
+  "text": "Begriffe: Angebot, Nachfrage, Preis und Markt."
+ },
+ {
+  "id": "de0054",
+  "text": "Hausaufgabe: Aufgaben 3 bis 9 auf Seite 112."
+ },
+ {
+  "id": "de0055",
+  "text": "Die Prüfung am Dienstag umfasst Kapitel fünf und sechs."
+ },
+ {
+  "id": "de0056",
+  "text": "Sie öffnete das Fenster und es wurde kühl."
+ },
+ {
+  "id": "de0057",
+  "text": "Irgendwo bellte ein Hund, dann war alles still."
+ },
+ {
+  "id": "de0058",
+  "text": "Der alte Leuchtturm blinkt noch jede Nacht."
+ },
+ {
+  "id": "de0059",
+  "text": "Wir liefen am Strand entlang bis zum Sonnenuntergang."
+ },
+ {
+  "id": "de0060",
+  "text": "Seine Schrift war ordentlich, aber sehr klein."
+ },
+ {
+  "id": "de0061",
+  "text": "Ein sanfter Wind trug den Duft von Kiefern."
+ },
+ {
+  "id": "de0062",
+  "text": "Die Bäckerei an der Ecke öffnet sehr früh."
+ },
+ {
+  "id": "de0063",
+  "text": "Sie stritten eine Stunde lang über die Karte."
+ },
+ {
+  "id": "de0064",
+  "text": "Meine liebste Jahreszeit ist eindeutig der Herbst."
+ },
+ {
+  "id": "de0065",
+  "text": "Der Wasserkocher pfiff, während der Toast verbrannte."
+ },
+ {
+  "id": "de0066",
+  "text": "Nimm eine Jacke mit, die Abende sind kühl."
+ },
+ {
+  "id": "de0067",
+  "text": "Bitte beide Exemplare unten unterschreiben."
+ },
+ {
+  "id": "de0068",
+  "text": "Ihr Paket kommt innerhalb von 3-5 Tagen an."
+ },
+ {
+  "id": "de0069",
+  "text": "Raum B ist von 14 bis 16 Uhr gebucht."
+ },
+ {
+  "id": "de0070",
+  "text": "Vor dem Update bitte alle Dateien sichern."
+ },
+ {
+  "id": "de0071",
+  "text": "Kannst du die Zahlen in der letzten Spalte prüfen?"
+ },
+ {
+  "id": "de0072",
+  "text": "Ich finde, wir fangen mit dem leichten Teil an."
+ },
+ {
+  "id": "de0073",
+  "text": "Lass es uns morgen mit frischem Kopf versuchen."
+ },
+ {
+  "id": "de0074",
+  "text": "Wer will beim Volleyball mitspielen?"
+ },
+ {
+  "id": "de0075",
+  "text": "Vielleicht gehen wir am Samstag ins Museum."
+ },
+ {
+  "id": "de0076",
+  "text": "Viel Glück bei der Prüfung, du schaffst das!"
+ },
+ {
+  "id": "de0077",
+  "text": "Für das Rezept braucht man zwei Zwiebeln und eine Zitrone."
+ },
+ {
+  "id": "de0078",
+  "text": "25 Minuten backen, bis alles goldbraun ist."
+ },
+ {
+  "id": "de0079",
+  "text": "Vorsichtig umrühren und nach Geschmack salzen."
+ },
+ {
+  "id": "de0080",
+  "text": "Unsere Katze schläft den ganzen Tag auf der Tastatur."
+ },
+ {
+  "id": "de0081",
+  "text": "Der Garten braucht mehr Sonne und weniger Schatten."
+ },
+ {
+  "id": "de0082",
+  "text": "Nach der Brücke links, dann geradeaus."
+ },
+ {
+  "id": "de0083",
+  "text": "Der Bus war wieder zu spät, wie immer."
+ },
+ {
+  "id": "de0084",
+  "text": "Erst Kaffee, dann Fragen."
+ },
+ {
+  "id": "de0085",
+  "text": "Es ist nie zu spät, etwas Neues zu lernen."
+ },
+ {
+  "id": "de0086",
+  "text": "Kleine Schritte jeden Tag führen zu großen Veränderungen."
+ },
+ {
+  "id": "de0087",
+  "text": "Ruhig bleiben und einen Stift dabeihaben."
+ },
+ {
+  "id": "de0088",
+  "text": "Schade, dass du nicht hier bist! Die Aussicht ist toll."
+ },
+ {
+  "id": "de0089",
+  "text": "Postkarte aus Lissabon: sonnig, 24 Grad."
+ },
+ {
+  "id": "de0090",
+  "text": "Man soll ein Buch nicht nach dem Umschlag beurteilen."
+ },
+ {
+  "id": "de0091",
+  "text": "Taten sagen mehr als Worte."
+ },
+ {
+  "id": "de0092",
+  "text": "Wissen wächst, wenn man es teilt."
+ },
+ {
+  "id": "de0093",
+  "text": "Schreib es auf, bevor du es vergisst."
+ },
+ {
+  "id": "de0094",
+  "text": "1969 sahen Menschen die Mondlandung im Fernsehen."
+ },
+ {
+  "id": "de0095",
+  "text": "Das Museum hat über 4.000 Gemälde."
+ },
+ {
+  "id": "de0096",
+  "text": "Unser Team gewann 3:2 in der letzten Minute!"
+ },
+ {
+  "id": "de0097",
+  "text": "Das Treffen dauerte 90 Minuten, viel zu lang."
+ },
+ {
+  "id": "de0098",
+  "text": "Temperatur heute: 18 bis 23 Grad, leichter Wind."
+ },
+ {
+  "id": "de0099",
+  "text": "Flug LH 482 startet an Gate B17."
+ },
+ {
+  "id": "de0100",
+  "text": "Bestellung Nr. 56093 wurde gestern verschickt."
+ },
+ {
+  "id": "de0101",
+  "text": "Version 2.1 behebt den Fehler beim Export."
+ },
+ {
+  "id": "de0102",
+  "text": "Kapitel 12, Vers 7, Zeile 3."
+ },
+ {
+  "id": "de0103",
+  "text": "98 von 100 Punkten, sehr gut gemacht."
+ },
+ {
+  "id": "de0104",
+  "text": "Jede lange Reise beginnt mit einem Schritt."
+ },
+ {
+  "id": "de0105",
+  "text": "Hallo, das ist meine eigene Handschrift."
+ },
+ {
+  "id": "de0106",
+  "text": "Jede Zeile bringt dem Modell ein bisschen mehr bei."
+ },
+ {
+  "id": "de0107",
+  "text": "Über Pfützen springen macht in jedem Alter Spaß."
+ },
+ {
+  "id": "de0108",
+  "text": "Ruhige Abende mit Tee und einem guten Buch."
+ },
+ {
+  "id": "de0109",
+  "text": "Zickzacklinien, runde Schleifen und spitze Ecken."
+ },
+ {
+  "id": "de0110",
+  "text": "Genau sechs schräge Eulen saßen auf dem Zaun."
+ },
+ {
+  "id": "de0111",
+  "text": "Flauschige Jacken wärmen die Forscher nachts."
+ },
+ {
+  "id": "de0112",
+  "text": "Alte Taxis warten am belebten Marktplatz."
+ },
+ {
+  "id": "de0113",
+  "text": "Die Jury prüfte zügig die gefrorenen Beweise."
+ },
+ {
+  "id": "de0114",
+  "text": "Quälend langsam zieht der Verkehr über die Brücke."
+ },
+ {
+  "id": "de0115",
+  "text": "Bärenstarke Jäger übten früh am Morgen."
+ },
+ {
+  "id": "de0116",
+  "text": "Höflich grüßte der Schäfer die Wanderer."
+ }
+]

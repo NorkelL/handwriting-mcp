@@ -1,0 +1,23 @@
+# environments
+.venv/
+__pycache__/
+*.pyc
+.env
+
+# downloaded base model (not redistributable, fetched by scripts/download_base_model.py)
+weights/*.npz
+data/base_styles/
+
+# personal data: recordings, notebooks, trained models, styles, settings
+data/recordings/
+data/notebooks/
+data/notebook_units/
+data/notebook_segments/
+data/styles/
+data/goodnotes_templates/*.goodnotes
+data/calibration.json
+data/config.json
+models/
+
+# generated output
+out/

@@ -173,5 +173,5 @@ data/, models/, out/ your data, trained models and output (git-ignored)
 
 ## License
 
-Code: MIT (see [LICENSE](LICENSE)). The base model is not included and comes with its own terms: it was trained
+Code: [PolyForm Noncommercial 1.0.0](LICENSE): free to use, modify and share for non-commercial purposes; commercial use is not permitted. The base model is not included and comes with its own terms: it was trained
 on IAM-OnDB, which is for non-commercial research only, so fine-tuned models are for personal, non-commercial use.

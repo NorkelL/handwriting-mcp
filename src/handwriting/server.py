@@ -33,6 +33,13 @@ Workflow for graphics:
 3. Look at the preview and fix issues (overlaps, margins).
 For simple text use handwrite directly.
 
+goodnotes_write: do NOT regenerate because of small cosmetic flaws. A wobbly letter, a messy word, a slightly
+slanted line or uneven writing are normal (real handwriting) and often even wanted; the user fixes such things
+in Goodnotes (real strokes: erase, move with the lasso). A page takes a long time to generate, so normally do ONE
+run. Regenerate only for real errors: wrong/missing text, text outside the page, overlaps, wrong template/size,
+or when the user explicitly asks for it. Mention small flaws at most, don't "improve" them yourself.
+(This does not apply to PNG/SVG/compose: there the image is the final result.)
+
 Styles: list_styles / preview_styles. Without a style argument the default style is used (usually the user's own
 handwriting, see list_styles). Base styles 0-12 know no umlauts/ß/capital Q/X/Z (they get replaced, see warnings);
 "<style>@<model>" (e.g. "7@my-model") gives them the extended alphabet of a fine-tuned model.
@@ -213,12 +220,17 @@ def goodnotes_write(text: str | None = None, items: list[dict] | None = None, te
     text and items can be combined (items land on the same pages above the running text).
     color: name (black, blue, red, green, orange, purple, gray, highlight-yellow/-green/-pink) or #rrggbb[aa].
     Returns: file path (or URL in HTTP mode) + preview of the first pages (read back from the written file).
+    Small flaws in the preview are fine (the user fixes them in Goodnotes): don't regenerate, only for real
+    errors (wrong/missing text, text outside the page, overlaps).
     On the iPad: download the file (URL, or the files page of the recording server http://<PC>:8765/files)
     and open it in Goodnotes.
     """
     from .gn_export import build_goodnotes
     res = build_goodnotes(text, items, template, style, font_size, color, pen_width, neatness, margin,
                           snap_to_lines, align, title, name, seed)
+    res["meta"]["note"] = ("Done. Small flaws (single letters, slightly slanted lines) are intended or get fixed by "
+                           "the user in Goodnotes: do NOT regenerate, only for real errors (wrong/missing text, "
+                           "outside the page, overlaps).")
     out: list[Any] = [json.dumps(res["meta"], ensure_ascii=False, indent=1)]
     if preview:
         out += [Image(data=p, format="png") for p in res["previews"]]
